@@ -1,0 +1,1047 @@
+{
+  "profile": {
+    "name": "Adwait Kokate",
+    "role": "Mechanical Engineer",
+    "institution": "PCCOE Pune",
+    "location": "Pimpri Chinchwad, Pune",
+    "email": "adwait.kokate24@pccoepune.org",
+    "github": "https://github.com/Adwaitkokate",
+    "githubHandle": "Adwaitkokate",
+    "headline": "Automotive hardware, retrofits, composites, and companion software built with real parts in the garage.",
+    "bio": "I'm Adwait, a third-year Mechanical Engineering student at PCCOE Pune (CGPA 8.48). Most of my projects start with pulling parts apart on an actual car or bike, wiring off-the-shelf controllers into something useful, or laying up carbon fibre in the workshop."
+  },
+  "projects": [
+    {
+      "id": "rtr310-rgb-lights",
+      "featured": true,
+      "category": "automotive",
+      "categoryLabel": "Automotive",
+      "status": "Cluster BLE, Active",
+      "year": "2026",
+      "title": "Apache RTR 310 Smart RGB Tail Lights",
+      "subtitle": "Reverse-engineered TVS Connect BLE protocol driving dual 17-LED under-cowl WS2812B strips",
+      "summary": "Custom under-cowl tail lights built and mounted on my TVS Apache RTR 310 (MH12Y U6444) using two waterproof silicone-sleeved 17-LED (34 px) black-PCB WS2812B strips wired via red/green/black harnesses to a NodeMCU-32S ESP32. Instead of tapping the bike's CAN bus or cutting OEM harness wires, I reverse-engineered the TVS Connect (SmartXonnect) BLE protocol so an Android bridge streams live Brake, Brake + Hazard, Left/Right Turn, Hazard, and Up Stand telemetry over Bluetooth Low Energy into 60 FPS hardware RMT animations.",
+      "tech": [
+        "NodeMCU-32S ESP32",
+        "TVS Connect BLE Bridge",
+        "NimBLE",
+        "2x 17 Waterproof WS2812B",
+        "60 FPS Hardware RMT",
+        "Brake & Hazard Mixes",
+        "Rainbow / Cyberpunk Studio",
+        "Kotlin & Jetpack Compose",
+        "BLE OTA (GATT 0x0005)"
+      ],
+      "subpoints": [
+        {
+          "key": "hardware",
+          "label": "Bike Install & Harness",
+          "title": "Waterproof-sleeved 17L/17R strips mounted symmetrically under the RTR 310 tail cowl",
+          "points": [
+            "Sealed two 17-LED black-PCB WS2812B strips inside clear silicone waterproofing sleeves with reinforced solder ends, routed through bundled red/green/black 5V/data/GND harnesses to a heat-shrink-taped NodeMCU ESP32.",
+            "Mounted symmetrically under the tail cowl above the factory rear indicators and Century TVS plate frame — captured live cycling crimson-violet fades, single-side turn sweeps, full rainbow spectrum waves, and bright red brake glow."
+          ]
+        },
+        {
+          "key": "protocol",
+          "label": "Cluster BLE & RMT Engine",
+          "title": "Reverse-engineered TVS Connect BLE protocol driving 60 FPS dual-core RMT output",
+          "points": [
+            "Reverse-engineered the SmartXonnect BLE service (TVSMVGSASBENTORQ): 20-byte big-endian frames XOR-scrambled with 0xEA, AES-CTR challenge authentication, and 2,000 ms 0x5B 0x4A keepalives reading Brake, Left/Right Turn, Hazard, Up Stand, Speed, and RPM without cutting OEM wires or tapping CAN.",
+            "Dedicated Core 0 to NimBLE (Wi-Fi 100% off for clean latency) and Core 1 to 60 FPS hardware RMT outputs on GPIO 18 (LH) and GPIO 19 (RH) with 330 ohm data resistors, 470-1000 uF capacitor, 36 effects, 16 palettes, F1 Strobe, Smart Brake Split, and Pin 2 single-LED test toggle."
+          ]
+        },
+        {
+          "key": "app",
+          "label": "Compose App & OTA",
+          "title": "Live Signals (Brake, Brake+Hazard, Hazard) & Studio (Rainbow, 56% speed) with BLE OTA",
+          "points": [
+            "Built a 5-tab Kotlin & Jetpack Compose Android app (Signals, Studio, Pitwall, Test, Setup) showing live wireframe tail previews, Phone bridge ready / BLE standby telemetry, and 1-tap riding presets (Street safe Dim red run, Track F1, Show mode Cyber sweep, Signals only).",
+            "App captures demonstrate Brake lighting across both upper lamps and 17L/17R strips, simultaneous Brake + Hazard amber alerts, pure Hazard + Left winglet sync, Studio Rainbow palette at 56% speed under Effects/Colors/Zones/Presets, plus wireless BLE OTA firmware updates over GATT 0x0005."
+          ]
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/media/rtr310-rgb-lights/rtr310-bike-installed-rainbow.webp",
+          "caption": "Real Apache RTR 310 (MH12Y U6444): dual 17-LED under-cowl WS2812B strips glowing in a synchronized rainbow gradient above the rear turn signals and Century TVS tail tidy"
+        },
+        {
+          "type": "video",
+          "src": "assets/media/rtr310-rgb-lights/rtr310-bike-tail-demo.mp4",
+          "caption": "Video (60 FPS, 11s): Live tail-cowl test on the RTR 310 cycling crimson-to-violet fade, left turn indicator sweep, full rainbow spectrum gradient, and deep red running/brake reflection"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/rtr310-rgb-lights/rtr310-hardware-harness.webp",
+          "caption": "Bench hardware rig: twin clear-silicone waterproofed 17-LED black-PCB WS2812B strips wired via red/green/black 5V/data/GND harnesses to the taped NodeMCU ESP32"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/rtr310-rgb-lights/rtr310-app-signals-brake.webp",
+          "caption": "Signals screen (Brake active): upper tail lamps and vertical 17L/17R under-cowl strips glowing red with Brake button active, Up stand status, Phone bridge ready, and Street safe / Track F1 / Show mode presets"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/rtr310-rgb-lights/rtr310-app-signals-brake-hazard.webp",
+          "caption": "Signals screen (Brake + Hazard simultaneous): red upper tail lamps paired with bright amber hazard illumination down both 17L/17R strips and rear winglet indicators"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/rtr310-rgb-lights/rtr310-app-signals-hazard.webp",
+          "caption": "Signals screen (Hazard + Left active): synchronized amber hazard glow across both under-cowl strips and factory tail-tidy indicators with Phone bridge ready telemetry"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/rtr310-rgb-lights/rtr310-app-studio-rainbow.webp",
+          "caption": "Studio screen (Rainbow palette active): continuous spectrum gradient flowing down both 17L/17R tail strips under Effects/Colors/Zones/Presets with Custom, Rainbow, Cyberpunk, and Sunset swatches at 56% speed"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/rtr310-rgb-lights/rtr310-app-overview.webp",
+          "caption": "Earlier Apache RTR 310 app overview: Signals, Studio, Test, and Setup screens"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/rtr310-rgb-lights/rtr310-app-signals.webp",
+          "caption": "Earlier Signals screen showing offline 17L/17R wireframe preview and presets"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/rtr310-rgb-lights/rtr310-app-studio.webp",
+          "caption": "Earlier Studio screen with palette swatches and speed sliders"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/rtr310-rgb-lights/rtr310-app-test.webp",
+          "caption": "Test Bench screen verifying Front Brake and Rear Brake triggers coming off the BLE bridge"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/rtr310-rgb-lights/rtr310-app-setup.webp",
+          "caption": "Setup screen showing Pin 2 single-LED test toggle, 6 UI themes, and auto-connect bike BLE bridge"
+        }
+      ]
+    },
+    {
+      "id": "creta-lights",
+      "featured": true,
+      "category": "automotive",
+      "categoryLabel": "Automotive",
+      "status": "Hardware, App & V2",
+      "year": "2025-2026",
+      "title": "Creta Lights (Adaptive & Wireless Retrofit)",
+      "subtitle": "Motorized bumper flaps, IMU leveling, Kotlin app, and wireless ESP-NOW V2 controller",
+      "summary": "A stealth auxiliary lighting retrofit built onto a Hyundai Creta. Welded steel brackets behind the front bumper carry dual 3-lens bi-LED bars hidden behind servo-actuated aluminum cutoff shutters. An IMU auto-levels the beam on road undulations while ambient lux sensing handles day/night switching, controlled over a Kotlin Bluetooth app and a dual-ESP32 ESP-NOW V2 cabin panel.",
+      "tech": [
+        "Arduino Uno",
+        "Dual ESP32 (ESP-NOW)",
+        "MPU6050 IMU",
+        "BH1750 Lux Sensor",
+        "MG-995 Servos",
+        "EEPROM Preset Memory",
+        "Kotlin Bluetooth (HC-05)",
+        "128x64 OLED + Rotary Dial"
+      ],
+      "subpoints": [
+        {
+          "key": "hardware",
+          "label": "Hardware & Optics",
+          "title": "Stealth bumper cradles, cutoff shutters, and IMU pitch stabilization",
+          "points": [
+            "Welded custom steel mounting cradles directly onto the Creta front frame behind the bumper beam so both 3-lens LED bars tuck completely out of sight until opened.",
+            "Fabricated aluminum cutoff shutters driven by MG-995 servos (0-50 deg calibrated bench travel and 0-150 deg V2 sweep with EEPROM saved offsets), paired with an MPU6050 IMU for dynamic pitch compensation and a BH1750 sensor for day/night switching.",
+            "Wired dual load relays (White Main + Amber Marker), integrated an OEM-fit toggle in the stock headlight-leveler panel, and added an under-steering tactile override PCB."
+          ]
+        },
+        {
+          "key": "app",
+          "label": "Android App",
+          "title": "Single-screen Kotlin Bluetooth cockpit controller",
+          "points": [
+            "Built a non-scrolling dark Kotlin Android app pairing over HC-05 Bluetooth (~8 m cabin/perimeter range) with continuous Connected/Disconnected status telemetry.",
+            "Includes dedicated Open/Close shutter commands, independent Light 1 and Light 2 relay switches, progressive Weepy eyes wink animation, startup Welcome sweep, and timed alternating triple/quadruple-tap trick modes."
+          ]
+        },
+        {
+          "key": "v2",
+          "label": "V2 Wireless Panel",
+          "title": "Dual-board ESP-NOW handheld controller avoiding firewall wiring",
+          "points": [
+            "Replacing the cabin Bluetooth link with peer-to-peer ESP-NOW between two ESP32 boards (a handheld cabin NodeMCU talking wirelessly to an engine-bay DOIT DevKit V1 executor) so no cables pass through the firewall.",
+            "Housed the cabin unit with a crisp 128x64 OLED menu (Manual Control, Preset Angles, Light Control), 5-way navigation D-pad, and rotary angle dial."
+          ]
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/creta-front-lit.webp",
+          "caption": "Hyundai Creta front test with installed auxiliary lights switched on"
+        },
+        {
+          "type": "webp-anim",
+          "src": "assets/media/creta-lights/dual-flaps-demo.webp",
+          "caption": "Both motorized aluminum cutoff flaps moving on the bench"
+        },
+        {
+          "type": "video",
+          "src": "assets/media/creta-lights/creta-flap-bench.mp4",
+          "caption": "Video: single shutter flap opening and closing over a 3-lens LED bar"
+        },
+        {
+          "type": "video",
+          "src": "assets/media/creta-lights/creta-bumper-lights.mp4",
+          "caption": "Video: auxiliary light bars running through startup sequence behind the bumper"
+        },
+        {
+          "type": "video",
+          "src": "assets/media/creta-lights/creta-welding.mp4",
+          "caption": "Video: welding the steel mounting brackets onto the Creta front frame"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/creta-amber-white.webp",
+          "caption": "White main beam and amber marker mode tested together"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/creta-amber-drl.webp",
+          "caption": "Amber marker light mode during daytime check"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/beam-cutoff-1.png",
+          "caption": "Wall beam pattern test showing sharp horizontal cutoff"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/beam-cutoff-2.png",
+          "caption": "Alignment check across both projector bars on indoor wall"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/beam-cutoff-step.png",
+          "caption": "Asymmetric stepped beam pattern test"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/creta-android-app.webp",
+          "caption": "Kotlin Android control app screen"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/v2-controller-stack.webp",
+          "caption": "Stacked ESP32 controller, rotary dial, and OLED board during V2 mockup"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/v2-controller-top.webp",
+          "caption": "Top view of the V2 handheld controller with 5-way D-pad"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/v2-oled-menu.webp",
+          "caption": "OLED screen menu showing Manual Control, Preset Angles, and Light Control"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/dual-flap-bench.webp",
+          "caption": "Both servo-flapped light assemblies tested together on the bench"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/servo-flap-early-test.webp",
+          "caption": "First servo linkage mocked onto a 3-lens LED housing"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/aux-bar-servo-mount.webp",
+          "caption": "Aluminum L-bracket holding the servo alongside the LED bar"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/bumper-plate-trial.webp",
+          "caption": "Test-fitting the steel base plate under the bumper beam"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/bumper-welded-mount.webp",
+          "caption": "Welded dual bracket cradle bolted behind the bumper"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/arduino-bench-wiring.webp",
+          "caption": "Early Arduino Uno and breadboard wiring check"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/creta-bumper-fitting.webp",
+          "caption": "Checking wiring clearance on Creta MH15GR6444"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/bumper-off-wiring.webp",
+          "caption": "Bumper removed for sensor mounting and harness routing"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/bumper-off-wide.webp",
+          "caption": "Full workshop front teardown view"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/dash-oem-switch.webp",
+          "caption": "Toggle switch fitted neatly into the stock headlight leveler panel"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/arduino-control-box.webp",
+          "caption": "Enclosed Arduino Uno control module with labeled connectors"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/arduino-box-bench.webp",
+          "caption": "Bench view of the sealed control box and wiring pigtails"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/creta-lights/cabin-button-pcb.webp",
+          "caption": "Manual override button PCB fitted under the steering column"
+        }
+      ]
+    },
+    {
+      "id": "edis",
+      "featured": true,
+      "category": "automotive",
+      "categoryLabel": "Automotive",
+      "status": "Patent #202521134646",
+      "year": "2025-2026",
+      "title": "EDIS (Eco Drive Intelligence System)",
+      "subtitle": "Patent Application No. 202521134646, Android app, MK1 hardware, and MK2 upgrade",
+      "summary": "Reads live engine data through a car's OBD-II port and turns RPM, speed, MAF airflow, and throttle behavior into per-minute fuel cost feedback and driving suggestions. Covered under Indian Patent Application No. 202521134646, spanning an Android companion app, a standalone MK1 dashboard unit, and an MK2 upgrade in progress.",
+      "tech": [
+        "OBD-II & ELM327",
+        "MCP2515 CAN Bus",
+        "ESP32",
+        "ILI9488 4\" 480x320 SPI",
+        "Android App",
+        "Firebase Sync",
+        "CATIA V5",
+        "3D Printed Housing",
+        "GPS Elevation"
+      ],
+      "subpoints": [
+        {
+          "key": "patent",
+          "label": "Patent & Android App",
+          "title": "Patent App No. 202521134646 and Android companion app",
+          "points": [
+            "Filed Indian Patent Application No. 202521134646 titled 'A Real-Time Vehicle Telematics System, Apparatus and Method for Event-Based Fuel Cost and Emission Analytics'.",
+            "Built the Android and Firebase app computing live rupee-per-minute burn rates, overspeed alerts above 80 km/h, harsh-acceleration event penalties, GPS fuel-wastage hotspot maps, Eco-Score (0-100), Carbon Wallet CO2 savings, and actionable coaching cards.",
+            "Presented the EDIS hardware prototype at the Aavishkar 2026-27 Inter-University Research Convention (Project ID AV26/PCCoE/UG/MECH-147)."
+          ]
+        },
+        {
+          "key": "mk1",
+          "label": "MK1 Hardware",
+          "title": "Standalone ESP32 and 4-inch SPI display unit",
+          "points": [
+            "Wired an ESP32 directly to an MCP2515 CAN transceiver so the module plugs straight into the OBD-II port and logs telemetry with no smartphone required.",
+            "Programmed custom 480x320 UI views on a 4-inch ILI9488 SPI TFT showing real-time Eco-Score (e.g. 97/100), instant harsh-throttle popups (46 km/h alerts), money wasted vs saved, and post-drive report cards.",
+            "Modeled and 3D-printed the compact 'prototype one' dashboard enclosure in CATIA V5 for clean cockpit mounting."
+          ]
+        },
+        {
+          "key": "mk2",
+          "label": "MK2 Upgrade",
+          "title": "Capacitive touch screen and GPS elevation upgrade (ongoing)",
+          "points": [
+            "Upgrading from SPI display to a 3.5-inch capacitive touchscreen so trip resets, fuel tariff entry, and alert thresholds adjust directly on the unit.",
+            "Adding a GPS module to factor gradient and elevation changes into real-time fuel-burn math alongside faster multi-PID CAN decoding."
+          ]
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/media/edis/aavishkar-poster.webp",
+          "caption": "EDIS prototype presentation team and poster at Aavishkar 2026-27"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/edis-live-demo.webp",
+          "caption": "Workbench demo running laptop telemetry, OBD-II lead, and Android app together"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/mk1-tft-efficiency.webp",
+          "caption": "EDIS MK1 4-inch SPI screen showing live efficiency cluster (97/100)"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/mk1-tft-harsh-accel.webp",
+          "caption": "EDIS MK1 screen flagging harsh acceleration at 46 km/h"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/mk1-tft-report-card.webp",
+          "caption": "EDIS MK1 trip summary report card on SPI display"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/mk1-3d-printed-casing.webp",
+          "caption": "MK1 4-inch display fitted inside the 3D-printed enclosure"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/mk1-cad-enclosure.webp",
+          "caption": "3D CAD assembly ('prototype one') for the MK1 housing"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/mk1-esp32-tft-bench.webp",
+          "caption": "Bench wiring linking the ESP32 to the 4-inch SPI TFT screen"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/obd2-adapter-harness.webp",
+          "caption": "OBD-II Bluetooth adapter and wired bench test harness"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/obd2-elm327-module.webp",
+          "caption": "ELM327 OBD-II Bluetooth adapter with custom power cable"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/obd2-can-harness.webp",
+          "caption": "OBD-II diagnostic lead with CAN Bus tap"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/edis-architecture.webp",
+          "caption": "Data flow from ELM-327 adapter through the companion Android app"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/ui-dashboard-480x320.webp",
+          "caption": "480x320 embedded UI layout for harsh acceleration and overspeed alerts"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/ui-telemetry-cruise.webp",
+          "caption": "Cluster readout during steady 59 km/h cruising"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/ui-telemetry-overspeed.webp",
+          "caption": "Cluster alert triggering above 80 km/h"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/app-dashboard.webp",
+          "caption": "Eco Drive Android app: live speed and per-minute fuel cost readout"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/app-trips.webp",
+          "caption": "Eco Drive Android app: past trip reports with fuel and emission breakdown"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/app-maps-insights.webp",
+          "caption": "Eco Drive Android app: wastage hotspot map across city routes"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/app-predictions.webp",
+          "caption": "Eco Drive Android app: Eco-Score (78/100) and six-month fuel projection"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/app-carbon-wallet.webp",
+          "caption": "Eco Drive Android app: Carbon Wallet monthly savings tracker"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/app-adaptive-coach.webp",
+          "caption": "Eco Drive Android app: feedback cards from recent driving behavior"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/app-settings.webp",
+          "caption": "Eco Drive Android app: display, fuel price, and export settings"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/app-edis-live-view.webp",
+          "caption": "Live phone test displaying Eco-Score and engine load"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/flutter-v1-dashboard.webp",
+          "caption": "Android app v1 live dashboard screen"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/flutter-v1-history.webp",
+          "caption": "Android app v1 trip history screen"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/flutter-v1-hotspots.webp",
+          "caption": "Android app v1 wastage hotspots view"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/flutter-v1-coach.webp",
+          "caption": "Android app v1 Eco Coach suggestions"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/flutter-v1-score.webp",
+          "caption": "Android app v1 Eco-Score summary (82/100)"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/flutter-v1-settings.webp",
+          "caption": "Android app v1 app configuration settings"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/edis/flutter-v1-wallet.webp",
+          "caption": "Android app v1 Carbon savings wallet"
+        }
+      ]
+    },
+    {
+      "id": "voltiwatt",
+      "featured": false,
+      "category": "iot-fabrication",
+      "categoryLabel": "IoT & Fabrication",
+      "status": "Proposed for PCCOE",
+      "year": "2026",
+      "title": "VOLTIWATT (PCCOE Energy Saving IoT)",
+      "subtitle": "3D campus energy model wired to live AC metering and timetable automation",
+      "summary": "A smart classroom power management project proposed for PCCOE College to eliminate wasted electricity when fans and lights stay running in empty rooms. Centered on Classroom 9206CR (9 fans + 12 lights), an ESP32 and PZEM-004T AC meter with a 50A CT coil track live consumption and switch loads automatically against the weekly timetable, backed by local wall-switch overrides and a 6:00 PM campus shutoff.",
+      "tech": [
+        "ESP32",
+        "PZEM-004T AC Meter",
+        "50A Non-Invasive CT",
+        "Relays (GPIO 25/26)",
+        "3D Campus Web UI",
+        "Mon-Sat Timetable Matrix",
+        "Manual Rocker Override"
+      ],
+      "subpoints": [
+        {
+          "key": "overview",
+          "label": "System details",
+          "title": "Hardware AC metering, 3D building explorer, and schedule automation",
+          "points": [
+            "Wired the classroom control node around an ESP32 and PZEM-004T AC monitor with a clip-on 50A current transformer measuring live Voltage, Current, Active Power (W), Power Factor, Frequency, and cumulative kWh units.",
+            "Switched dedicated fan and lighting banks on GPIO 25 and GPIO 26 relays while preserving parallel manual rocker switches so faculty retain instant classroom wall override.",
+            "Built an interactive 3D campus digital twin with Drone Tour and Walk-on-Foot modes letting users zoom from outside PCCOE into Second Floor Wing-B and walk directly inside Classroom 9206CR.",
+            "Implemented a Monday-to-Saturday Weekly Schedule Matrix that cuts empty periods automatically and triggers an automated 6:00 PM daily master shutoff after lectures."
+          ]
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/media/voltiwatt/voltiwatt-schedule-matrix.webp",
+          "caption": "Inside 3D Classroom 9206CR with Weekly Schedule Matrix and live PZEM-004T controls"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/voltiwatt/voltiwatt-3d-dashboard.webp",
+          "caption": "3D view inside Classroom 9206CR showing fan and light toggles and 6 PM master override"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/voltiwatt/voltiwatt-floor-cutaway.webp",
+          "caption": "Cutaway 3D floor view looking into Second Floor Wing-B"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/voltiwatt/voltiwatt-wing-b-grid.webp",
+          "caption": "Interactive room map on the second floor selecting Classroom 9206CR"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/voltiwatt/voltiwatt-campus-exterior.webp",
+          "caption": "Outside 3D view of the college building with Drone Tour and Walk on Foot modes"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/voltiwatt/voltiwatt-esp32-pzem-rig.webp",
+          "caption": "Breadboard test rig with ESP32, PZEM-004T meter, 50A CT coil, and dual relays"
+        }
+      ]
+    },
+    {
+      "id": "carbon-fibre",
+      "featured": false,
+      "category": "iot-fabrication",
+      "categoryLabel": "IoT & Fabrication",
+      "status": "Composites",
+      "year": "2025",
+      "title": "Carbon Fibre Plate Manufacturing",
+      "subtitle": "Vacuum-bagged 3K twill composite sheets fabricated in the workshop",
+      "summary": "Manufactured stiff, lightweight 3K twill-weave carbon fibre composite flat plates in the workshop using perimeter vacuum bagging and controlled resin consolidation to remove air voids and produce a mirror-gloss structural finish.",
+      "tech": [
+        "3K Carbon Twill Weave",
+        "Vacuum Bag Consolidation",
+        "Peel Ply & Breather Stack",
+        "Epoxy Resin Wet-Layup",
+        "Gum-Tape Perimeter Seal",
+        "Mechanical Vacuum Pump"
+      ],
+      "subpoints": [
+        {
+          "key": "overview",
+          "label": "Process & Features",
+          "title": "Layup stack, vacuum consolidation, and finished composite plates",
+          "points": [
+            "Laid up stacked plies of 3K twill carbon fibre cloth wetted with epoxy resin on a prepared mold surface, layered under peel ply and bleeder/breather fabric.",
+            "Sealed the perimeter envelope with tacky vacuum sealant tape and connected an inline vacuum pump with manifold ports to pull uniform clamping pressure.",
+            "Evacuated trapped micro-bubbles and bled off excess matrix resin during cure to maximize fiber-to-resin ratio and plate stiffness.",
+            "Demolded and trimmed flat high-gloss carbon sheets ready to cut lightweight electronics mounts, switch fascias, and structural brackets."
+          ]
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/media/carbon-fibre/cf-plate-finished.webp",
+          "caption": "Finished cured glossy twill-weave carbon fibre sheet"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/carbon-fibre/cf-weave-closeup.webp",
+          "caption": "Close-up showing weave alignment and surface gloss on cured plate"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/carbon-fibre/cf-weave-angle.webp",
+          "caption": "Side angle reflection across cured composite surface"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/carbon-fibre/cf-vacuum-pump.webp",
+          "caption": "Vacuum pump and infusion tubing pulling consolidation pressure"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/carbon-fibre/cf-vacuum-bag-seal.webp",
+          "caption": "Carbon fibre layup sealed inside the vacuum bag"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/carbon-fibre/cf-vacuum-layup-wide.webp",
+          "caption": "Workshop floor setup during vacuum bagging"
+        }
+      ]
+    },
+    {
+      "id": "skoda-chairs",
+      "featured": false,
+      "category": "iot-fabrication",
+      "categoryLabel": "IoT & Fabrication",
+      "status": "Mechanical Retrofit",
+      "year": "2025",
+      "title": "Skoda Superb Seats to Study Chairs",
+      "subtitle": "Salvaged car seats mounted onto wheeled custom welded desk frames",
+      "summary": "Pulled a matching pair of beige leather front seats out of a donor Skoda Superb and fabricated custom square-tube steel subframes fitted with roller wheels underneath, retaining factory sliding rails and bolsters to build ergonomic study chairs for a dual workstation.",
+      "tech": [
+        "Skoda Superb OEM Seats",
+        "MIG/Arc Steel Welding",
+        "Square-Tube Subframe",
+        "Swivel Roller Wheels",
+        "OEM Sliding Seat Rails",
+        "Ergonomic Study Height"
+      ],
+      "subpoints": [
+        {
+          "key": "overview",
+          "label": "Build Features",
+          "title": "Donor seat salvage, welded subframes, and caster roller wheels",
+          "points": [
+            "Removed both matching beige leather front seats directly from a donor Skoda Superb along with their complete lower floor tracks and side trim.",
+            "Welded rigid box-section square-tube steel frames sized to align seat cushion height naturally with our study desk while keeping OEM fore/aft sliding rails, recline locks, and lumbar support.",
+            "Fitted heavy-duty dual-wheel swivel roller casters under all four frame corners so the steel-backed automotive seats roll effortlessly across the study floor.",
+            "Bolted and finished both wheeled chairs side-by-side in front of a dual-laptop, external monitor workstation."
+          ]
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/media/skoda-chairs/skoda-desk-setup.webp",
+          "caption": "Both wheeled Skoda Superb chairs installed side by side at the study desk"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/skoda-chairs/skoda-desk-angle.webp",
+          "caption": "Side view showing completed seats and under-frame caster wheels in daily use"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/skoda-chairs/skoda-welded-frame.webp",
+          "caption": "Seat mounted onto custom welded square-tube steel frame (caster wheels visible on neighbor frame)"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/skoda-chairs/skoda-frame-side.webp",
+          "caption": "Shop angle showing frame proportions and leg bracing"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/skoda-chairs/skoda-frame-angle.webp",
+          "caption": "Close-up of factory seat rails bolted onto the welded steel base"
+        },
+        {
+          "type": "webp-anim",
+          "src": "assets/media/skoda-chairs/skoda-donor.webp",
+          "caption": "Clip: white donor Skoda Superb during seat removal"
+        },
+        {
+          "type": "webp-anim",
+          "src": "assets/media/skoda-chairs/skoda-trunk-seats.webp",
+          "caption": "Clip: salvaged leather seats loaded for transport"
+        }
+      ]
+    },
+    {
+      "id": "h4-glare",
+      "featured": false,
+      "category": "automotive",
+      "categoryLabel": "Automotive",
+      "status": "Prototype",
+      "year": "2025",
+      "title": "Adaptive H4 Headlight Glare Reduction",
+      "subtitle": "Multi-sensor automatic high/low beam controller with baseline mapping for standard H4 bulbs",
+      "summary": "A plug-and-play anti-glare headlight controller using three BH1750 sensors behind a PCA9548A I2C multiplexer and four heavy-duty relays wired into standard ceramic H4 sockets, mapping ambient road light at startup and automatically dipping high beams for oncoming traffic.",
+      "tech": [
+        "Arduino Nano",
+        "3x BH1750 Lux Sensors",
+        "PCA9548A I2C Mux",
+        "5s Baseline Mapping",
+        "4-Channel Relay Bank",
+        "Ceramic H4 Sockets",
+        "Manual Kill Switch"
+      ],
+      "subpoints": [
+        {
+          "key": "overview",
+          "label": "System Logic & Hardware",
+          "title": "5-second ambient calibration, hysteresis timers, and H4 relay harness",
+          "points": [
+            "Sampled three BH1750 (GY-302) digital light sensors across separate zones via a PCA9548A/TCA9548A I2C multiplexer so steady streetlamps are filtered out from sharp oncoming high-beam spikes.",
+            "Executed a 5-second startup ambient baseline calibration routine plus a 2-3 second clear-road recovery timer before returning automatically from Low Beam back to High Beam.",
+            "Driven through a 4-channel relay bank labeled LH, LL, RH, and RL plugging straight into standard ceramic H4 headlight connectors without cutting factory car wiring.",
+            "Added a blinking status LED indicating active Dynamic mode alongside a single-press tactile override perfboard and hard kill switch that disengages auto-dimming immediately."
+          ]
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/media/h4-glare/sensors-mux-breadboard.webp",
+          "caption": "Three BH1750 light sensors wired through a PCA9548A multiplexer to Arduino Nano"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/h4-glare/sensors-top-view.webp",
+          "caption": "Top view of the multiplexed sensor array"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/h4-glare/four-relay-bank.webp",
+          "caption": "4-channel relay bank labeled LH, LL, RH, and RL"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/h4-glare/h4-ceramic-sockets.webp",
+          "caption": "Standard ceramic H4 headlight sockets wired to the relay harness"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/h4-glare/manual-override-board.webp",
+          "caption": "Manual override perfboard with hard shutoff switch"
+        }
+      ]
+    },
+    {
+      "id": "submarine",
+      "featured": false,
+      "category": "robotics",
+      "categoryLabel": "Robotics",
+      "status": "Hardware Build",
+      "year": "2026",
+      "title": "ESP32 Wireless Buoyancy Submarine",
+      "subtitle": "Twin 2,000 mL bottle hull with 12 x 10 mL syringe ballast (120 mL) and 450 g dead-weight trim",
+      "summary": "A buoyancy-controlled underwater prototype built from two 2,000 mL plastic bottles joined with a PVC coupler and trimmed with 450 g of dead weight, using two sets of six 10 mL syringes (one set on each bottle, 12 syringes = 120 mL ballast total), multi-thruster MX1508 drive, MPU6050 tilt stabilization, browser WebSocket steering, and automatic signal-loss cutoff.",
+      "tech": [
+        "ESP32",
+        "2x 2,000 mL Bottle Hull",
+        "2x6 10 mL Syringes (120 mL)",
+        "450 g Dead-Weight Trim",
+        "MPU6050 IMU",
+        "4x Side + Rear Thrusters",
+        "MX1508 + WebSocket"
+      ],
+      "subpoints": [
+        {
+          "key": "overview",
+          "label": "Specs & Features",
+          "title": "120 mL (2x6 10 mL) ballast mechanism, 450 g static trim, and WebSocket telemetry",
+          "points": [
+            "Joined two 2,000 mL bottles across a sealed 110 mm PVC sleeve and balanced the hull with 450 g of internal dead weight so neutral displacement sits right near the dive threshold.",
+            "Built a 120 mL motorized syringe ballast system using 2 sets of 6 x 10 mL syringes (one 6-syringe cluster on each 2,000 mL bottle = 12 syringes total) driven on central threaded lead screws to draw or expel water for controlled diving, hovering, and surfacing.",
+            "Mounted four directional side thrusters plus a rear ducted propeller driven by MX1508 H-bridge drivers, paired with an MPU6050 IMU monitoring underwater pitch and roll angles.",
+            "Controlled via an ESP32 Wi-Fi WebSocket dashboard (via surface float controller lead) with PWM thrust tuning and an automatic motor-stop failsafe if telemetry drops."
+          ]
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/media/submarine/sub-finished-rack.webp",
+          "caption": "Finished submarine on bench rack with propeller, fins, and float controller"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/submarine/sub-hull-assembly.webp",
+          "caption": "Transparent twin 2,000 mL bottle body assembly with thruster mounts and internal dead weight"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/submarine/sub-ballast-120ml-actuators.webp",
+          "caption": "One of two 6 x 10 mL syringe ballast clusters (12 syringes / 120 mL total across both bottles)"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/submarine/sub-hull-alternate.webp",
+          "caption": "Overhead view of the twin 2,000 mL bottle hull layout"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/submarine/sub-bench-wiring.webp",
+          "caption": "Electronics and battery bank tested beside the hull"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/submarine/sub-esp32-board.webp",
+          "caption": "ESP32 and MX1508 motor driver board wired to the bench rig"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/submarine/sub-and-jcb-showcase.webp",
+          "caption": "PCCOE project showcase desk showing both the Submarine and AWD JCB"
+        }
+      ]
+    },
+    {
+      "id": "jcb-awd",
+      "featured": false,
+      "category": "robotics",
+      "categoryLabel": "Robotics",
+      "status": "Hardware Build",
+      "year": "2026",
+      "title": "ESP32 Wireless JCB & AWD Drive",
+      "subtitle": "All-wheel-drive chassis, 12V syringe electro-hydraulics, and 3D-printed digging arm",
+      "summary": "An all-wheel-drive robotic backhoe excavator pairing 3D-printed PLA Boom, Dipper, and Bucket linkages with closed water-filled syringe hydraulic cylinders actuated by 12V geared motors, wired to DRV8833 H-bridges and an ESP32 WebSocket control interface.",
+      "tech": [
+        "ESP32 Wi-Fi AP",
+        "DRV8833 Motor Drivers",
+        "WebSocket Live Cockpit",
+        "12V 200 RPM Actuators",
+        "Syringe Electro-Hydraulics",
+        "4x AWD Chassis Motors",
+        "3D Printed PLA Arm"
+      ],
+      "subpoints": [
+        {
+          "key": "overview",
+          "label": "Specs & Features",
+          "title": "AWD traction drive and 3-axis water-syringe digging kinematics",
+          "points": [
+            "Built an all-wheel-drive 4-motor wooden platform powered by an XT60 LiPo pack through a 12V-to-5V 5A buck regulator and DRV8833 dual H-bridge drivers.",
+            "Driven a 3-axis 3D-printed digging linkage (Boom on GPIO 25/26, Dipper on GPIO 21/22, and toothed Bucket curl on GPIO 18/19) via sealed tubing and paired water-filled syringe hydraulic cylinders.",
+            "Powered master syringe plungers using 12V 200 RPM geared lead-screw motors delivering high linear force without messy high-pressure pumps.",
+            "Hosted a live responsive WebSocket webpage straight off the ESP32 AP so any smartphone steers the AWD drive and excavates in real time."
+          ]
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/media/jcb-awd/jcb-side-profile.webp",
+          "caption": "Side profile showing 3D-printed boom, bucket, and syringe hydraulic cylinders"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/jcb-awd/jcb-front-three-quarter.webp",
+          "caption": "Front view with ESP32 controller, DRV8833 boards, and XT60 power plug"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/jcb-awd/jcb-top-angle.webp",
+          "caption": "Top view showing full AWD excavator chassis and tubing layout"
+        },
+        {
+          "type": "image",
+          "src": "assets/media/submarine/sub-and-jcb-showcase.webp",
+          "caption": "PCCOE demonstration table displaying the JCB and Submarine side by side"
+        }
+      ]
+    },
+    {
+      "id": "expense-manager",
+      "featured": false,
+      "category": "software",
+      "categoryLabel": "Software",
+      "status": "Work in Progress",
+      "year": "2026",
+      "title": "Expense Manager App",
+      "subtitle": "Kotlin SMS transaction reader with Room DB and Excel export (still in progress)",
+      "summary": "A personal Android finance app built in Kotlin with Room DB that reads bank transaction SMS alerts into an offline expense ledger and exports to Excel. Tested on 3,771 HDFCBank SMS alerts with Credit/Debit filters and date sorting, though SMS parsing edge cases and duplicate-entry bugs are still under active fixing.",
+      "tech": [
+        "Android Studio",
+        "Kotlin",
+        "Room DB (SQLite)",
+        "SMS Regex Parser",
+        "Credit/Debit Filters",
+        "Excel (.xlsx) Export",
+        "Work in Progress"
+      ],
+      "subpoints": [
+        {
+          "key": "overview",
+          "label": "Current Features & Known Bugs",
+          "title": "Local Room DB SMS pipeline and ongoing deduplication fixes",
+          "points": [
+            "Built a dark-mode Kotlin Android interface backed by offline Room DB storage supporting Credit/Debit toggle filters, category totals, and date-range pickers.",
+            "Implemented bulk SMS inbox scanning tested across 3,771 HDFCBK transactional alerts with one-tap Excel spreadsheet export.",
+            "Active Work in Progress: currently debugging regex extraction edge cases and duplicate-record handling across inconsistent bank SMS templates."
+          ]
+        }
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/media/expense-manager/expense-manager-ui.webp",
+          "caption": "Dark-mode Kotlin UI displaying parsed HDFCBank SMS alerts (work in progress)"
+        }
+      ]
+    },
+    {
+      "id": "carculator",
+      "featured": false,
+      "category": "software",
+      "categoryLabel": "Software",
+      "status": "Python CLI",
+      "year": "2025",
+      "title": "Carculator",
+      "subtitle": "MATLAB switch-case script ported to Python CLI for vehicle performance math",
+      "summary": "A fast engineering CLI calculator originally written as a MATLAB switch-case menu and ported to Python for checking fuel efficiency (km/L), torque and wheel power curves across final drive ratios, wet/dry braking stopping distances with dissipated energy (kJ), and overspeed/over-rev checks.",
+      "tech": [
+        "Python CLI",
+        "MATLAB Original",
+        "Braking Physics (kJ)",
+        "Fuel Economy (km/L)",
+        "Torque & Gear Math"
+      ],
+      "subpoints": [
+        {
+          "key": "overview",
+          "label": "Features",
+          "title": "MATLAB prototyping ported to lightweight Python vehicle math",
+          "points": [
+            "Started as an interactive switch-case MATLAB tool computing overspeed thresholds, seatbelt/over-rev warnings, km/L fuel economy, engine torque, and 0-100 km/h acceleration.",
+            "Ported to a fast Python CLI calculating wet/dry tarmac braking stopping distances (including 0.6s driver reaction lag), braking kinetic energy dissipation (kJ), and optimal cruise speeds across gear ratios."
+          ]
+        }
+      ],
+      "media": []
+    }
+  ],
+  "skills": [
+    {
+      "group": "Embedded & Electronics",
+      "items": [
+        "ESP32",
+        "Arduino Uno & Nano",
+        "CAN Bus (MCP2515)",
+        "OBD-II Diagnostics",
+        "PZEM-004T AC Meter",
+        "SPI & OLED Displays",
+        "MPU6050 IMU",
+        "BH1750 & PCA9548A",
+        "PWM & Motor Drivers",
+        "Relay Modules"
+      ]
+    },
+    {
+      "group": "Protocols & Connectivity",
+      "items": [
+        "ESP-NOW",
+        "Cluster BLE Reverse-Engineering",
+        "WebSocket",
+        "Bluetooth / BLE",
+        "SPI",
+        "I2C",
+        "RS485"
+      ]
+    },
+    {
+      "group": "CAD & Fabrication",
+      "items": [
+        "CATIA V5 (Basic)",
+        "AutoCAD (Basic)",
+        "3D Printing",
+        "Carbon Fibre Vacuum Bagging",
+        "Steel Welding & Retrofitting",
+        "Hydraulic & Ballast Actuators"
+      ]
+    },
+    {
+      "group": "Software & Domain",
+      "items": [
+        "Kotlin (Android Studio)",
+        "Jetpack Compose",
+        "Android App Development",
+        "Python",
+        "MATLAB",
+        "Room DB",
+        "Firebase",
+        "Automotive Electrical Systems",
+        "Vehicle Diagnostics"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "period": "2025 – 2026",
+      "institution": "Pimpri Chinchwad College of Engineering, Pune",
+      "degree": "B.Tech in Mechanical Engineering (Third Year)",
+      "score": "CGPA: 8.48"
+    },
+    {
+      "period": "2023 – 2024",
+      "institution": "Mauli Jr. College, Akola",
+      "degree": "Higher Secondary Certificate (HSC)",
+      "score": "87.17%"
+    },
+    {
+      "period": "2021 – 2022",
+      "institution": "Podar International School",
+      "degree": "ICSE",
+      "score": "77.83%"
+    }
+  ]
+}

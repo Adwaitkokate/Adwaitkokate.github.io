@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#090a0e"/>
+  <!-- Subtle BMW M accent bars at top -->
+  <rect x="10" y="6" width="14" height="3" rx="1.5" fill="#38a3ff"/>
+  <rect x="25" y="6" width="14" height="3" rx="1.5" fill="#1c69d4"/>
+  <rect x="40" y="6" width="14" height="3" rx="1.5" fill="#e5283d"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#262c3a" stroke-width="2"/>
+  <text x="32" y="42" text-anchor="middle" fill="#ece9e2" font-family="ui-monospace, Menlo, monospace" font-size="24" font-weight="700">AK</text>
+</svg>

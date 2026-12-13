@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en" class="title-in">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adwait Kokate | Mechanical Engineer, Portfolio &amp; Build Log</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="description" content="Portfolio and build log of Adwait Kokate, Third-Year Mechanical Engineering student at PCCOE Pune." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Mona+Sans:ital,wdth,wght@0,75..125,200..900;1,75..125,200..900&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var fine = window.matchMedia('(pointer: fine)').matches;
+      var saveData = navigator.connection && navigator.connection.saveData;
+      var tier = rm ? 'still' : (fine && !saveData && window.innerWidth >= 900 ? 'full' : 'lite');
+      d.dataset.tier = tier;
+      if (tier !== 'still' && !location.hash) {
+        d.classList.add('leader-on');
+        d.classList.remove('title-in');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="reel">
+  <!-- Ignition Leader Intro (3 · 2 · 1) -->
+  <div class="leader" id="leader" aria-hidden="true">
+    <div class="leader__ring"></div>
+    <div class="leader__sweep"></div>
+    <div class="leader__digits">
+      <span>3</span>
+      <span>2</span>
+      <span>1</span>
+    </div>
+    <button type="button" class="leader__skip" id="leader-skip">SKIP INTRO</button>
+    <div class="leader__meta">
+      <span>IGNITION START</span>
+      <span>ADWAIT KOKATE &middot; REEL 2026</span>
+      <span>24 FPS &middot; PUNE</span>
+    </div>
+  </div>
+
+  <!-- Top Fixed HUD -->
+  <header class="hud" id="hud" data-tone="dark">
+    <a href="#title" class="hud__brand">
+      <span class="m-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>ADWAIT KOKATE &middot; REEL 2026</span>
+    </a>
+    <div class="hud__sc" id="hud-sc">SC 01 / TITLE</div>
+    <div class="hud__rec">
+      <i aria-hidden="true"></i>
+      <span id="hud-tc">REC 01:00:00:00</span>
+    </div>
+    <div class="hud__btns">
+      <button type="button" class="hud__menu" id="btn-cv-open">RESUME</button>
+      <button type="button" class="hud__menu hud__menu--primary" id="btn-index-open">INDEX</button>
+    </div>
+  </header>
+
+  <!-- Bottom 8-Chapter Scrubber Track -->
+  <nav class="hud-track" id="hud-track" aria-label="Reel chapter navigation">
+    <div class="hud-track__fill" id="hud-fill"></div>
+    <a href="#title" data-sc="01" data-short="01" class="is-active"><span>01 TITLE</span></a>
+    <a href="#rtr310" data-sc="02" data-short="RTR"><span>02 RTR 310</span></a>
+    <a href="#creta" data-sc="03" data-short="CRETA"><span>03 CRETA</span></a>
+    <a href="#edis" data-sc="04" data-short="EDIS"><span>04 EDIS</span></a>
+    <a href="#voltiwatt" data-sc="05" data-short="VOLT"><span>05 VOLTIWATT</span></a>
+    <a href="#carbon-fibre" data-sc="06" data-short="SHOP"><span>06 WORKSHOP</span></a>
+    <a href="#rail-section" data-sc="07" data-short="RAIL"><span>07 RAIL</span></a>
+    <a href="#credits" data-sc="08" data-short="END"><span>08 CREDITS</span></a>
+  </nav>
+
+  <main id="main">
+    <!-- 01 · TITLE HERO -->
+    <section class="sc sc-title on" id="title" data-sc="01" data-chapter="01" data-name="TITLE" data-tone="dark">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="sc-title__glow" aria-hidden="true"></div>
+
+      <div class="wrap">
+        <p class="kicker rv rv-deco">
+          <span class="dot"></span>
+          <span>MECHANICAL ENGINEER &middot; PUNE, INDIA</span>
+        </p>
+
+        <h1 class="sc-title__h1">
+          <span class="ln"><span>ADWAIT</span></span>
+          <span class="ln"><span>KOKATE</span></span>
+        </h1>
+
+        <p class="sc-title__lede rv rv-lead">
+          I build automotive hardware, diagnostics, custom lighting, composites, and robotics using parts you can buy and wire up yourself.
+        </p>
+        <p class="sc-title__sig rv rv-support">Built in the garage.</p>
+      </div>
+
+      <a href="#rtr310" class="sc-title__cue" aria-label="Scroll to Apache RTR 310">
+        <span>SCROLL TO ROLL</span>
+        <span class="sc-title__tick"><i></i></span>
+      </a>
+    </section>
+
+    <!-- 02 · APACHE RTR 310 SMART RGB TAIL LIGHTS (FEATURED OPENER) -->
+    <section class="sc sc-rtr" id="rtr310" data-sc="02" data-chapter="02" data-name="APACHE RTR 310" data-tone="dark">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="sc-rtr__glow" aria-hidden="true"></div>
+
+      <div class="wrap">
+        <div class="sc-rtr__grid">
+          <div class="rv rv-lead">
+            <p class="kicker kicker--red">
+              <span class="dot dot--red"></span>
+              <span>CLUSTER BLE &middot; TVS CONNECT REVERSE-ENGINEERING</span>
+            </p>
+            <h2 class="sc-rtr__title">
+              <span class="t-wide-thin">APACHE</span>
+              <span class="t-cond-bold">RTR 310</span>
+            </h2>
+            <p class="scene-quote">Reads the bike wirelessly, zero OEM harness cut.</p>
+            <h3 class="sc-rtr__head">Under-cowl addressable RGB tail lights synced to the instrument cluster.</h3>
+            <p class="sc-rtr__body">
+              Built and mounted on my TVS Apache RTR 310 (MH12Y U6444) using two clear-silicone waterproofed 17-LED (34 px) black-PCB WS2812B strips wired via red/green/black harnesses to a taped NodeMCU-32S ESP32. Instead of tapping CAN or cutting factory looms, I reverse-engineered the TVS Connect app BLE protocol so the Android bridge streams Brake, Brake + Hazard, Left/Right Turn, Hazard, and Up Stand telemetry into live 60 FPS crimson-violet fades, turn sweeps, and rainbow waves.
+            </p>
+
+            <!-- Animated Live Dual 17-LED V-Strip Visualization -->
+            <div class="rtr-bars" aria-hidden="true">
+              <div class="rtr-bars__lbl">LIVE 17L / 17R UNDER-COWL RMT STRIPS (GPIO 18 &amp; 19 &middot; 60 FPS)</div>
+              <div class="rtr-bars__row">
+                <div class="rtr-strip rtr-strip--l"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <span class="rtr-sep">34 PX</span>
+                <div class="rtr-strip rtr-strip--r"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+
+            <div class="sc-case__specs">
+              <span>Silicone-Sleeved Black-PCB</span>
+              <span>Core 0 NimBLE (Wi-Fi Off)</span>
+              <span>Core 1 RMT GPIO 18/19</span>
+              <span>Brake + Hazard Split</span>
+              <span>Street Safe / Track F1</span>
+              <span>Pin 2 Single-LED Test</span>
+            </div>
+
+            <div class="sc-xp__btns">
+              <button type="button" class="btn-bmw" id="btn-rtr-video">PLAY BIKE DEMO</button>
+              <button type="button" class="btn-outline-dark" id="btn-rtr-modal">ALL 12 MEDIA &#8599;</button>
+            </div>
+          </div>
+
+          <div class="rv rv-support">
+            <div class="sc-xp__frame sc-rtr__frame">
+              <div class="sc-xp__stage sc-rtr__stage" id="rtr-stage" data-project-stage="rtr310-rgb-lights">
+                <img src="assets/media/rtr310-rgb-lights/rtr310-bike-installed-rainbow.webp" alt="Real Apache RTR 310 tail cowl showing dual 17-LED strips lit in rainbow gradient" />
+              </div>
+              <span class="frame-chip" id="rtr-chip">MEDIA 1 / 12 &middot; 1 CLIP</span>
+              <button type="button" class="play-circle" id="rtr-play-circle" aria-label="Play RTR 310 bike demo video">&#9654;</button>
+            </div>
+            <p class="dark-caption" id="rtr-caption">Real Apache RTR 310 (MH12Y U6444): dual 17-LED under-cowl WS2812B strips glowing in synchronized rainbow gradient above rear indicators and tail tidy</p>
+            <div class="dark-thumbs" id="rtr-thumbs"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-xp__strip rv rv-support">
+        <div><span>PROTOCOL</span><strong><b class="count-num" data-target="20">20</b>-Byte BLE</strong><p>Decoded TVS Connect service TVSMVGSASBENTORQ with 0xEA XOR framing, AES-CTR auth, and 0x5B 0x4A keepalives.</p></div>
+        <div><span>ON-BIKE MODES</span><strong><b class="count-num" data-target="36">36</b> Effects</strong><p>Waterproof under-cowl strips running crimson-blue fades, asymmetric turn sweeps, F1 Brake + Hazard, and Rainbow wave.</p></div>
+        <div><span>COMPOSE STUDIO</span><strong>5-Tab App</strong><p>Live Signals (Brake / Brake+Hazard / Hazard, Phone bridge ready, Street safe / Track F1) and Studio Rainbow at 56% speed.</p></div>
+        <div class="is-red"><span>UPDATES</span><strong>BLE OTA</strong><p>Streams dual-partition firmware .bin updates wirelessly from Setup over BLE GATT characteristic 0x0005.</p></div>
+      </div>
+    </section>
+
+    <!-- 03 · CRETA LIGHTS (DARKROOM BLUE HALO + INLINE VIDEO) -->
+    <section class="sc sc-xp" id="creta" data-sc="03" data-chapter="03" data-name="Creta Lights" data-tone="dark">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="sc-xp__halo" aria-hidden="true"></div>
+      <div class="sc-xp__leak" aria-hidden="true"></div>
+
+      <div class="wrap">
+        <div class="sc-xp__grid">
+          <div class="rv rv-lead">
+            <p class="kicker kicker--blue">
+              <span class="dot dot--blue"></span>
+              <span>HYUNDAI CRETA RETROFIT &middot; HARDWARE + APP + V2</span>
+            </p>
+            <h2 class="sc-xp__title">Creta<br /><span>Lights</span></h2>
+            <p class="scene-quote">Stealth brackets behind the bumper, leveled on the move.</p>
+            <h3 class="sc-xp__head">Self-leveling bumper lights controlled from the phone or cabin.</h3>
+            <p class="sc-xp__body">
+              Welded custom steel cradles behind the front bumper of our Hyundai Creta carrying dual 3-lens bi-LED bars behind aluminum cutoff shutters moved by MG-995 servos. An Arduino Uno reads MPU6050 pitch and BH1750 ambient lux for automatic leveling and day/night relays, paired with a non-scrolling Kotlin HC-05 Bluetooth app, EEPROM angle presets, and a dual-ESP32 ESP-NOW V2 cabin panel.
+            </p>
+            <div class="sc-case__specs">
+              <span>MG-995 Servos (0-150&deg;)</span>
+              <span>EEPROM Saved Offsets</span>
+              <span>MPU6050 Pitch Leveling</span>
+              <span>BH1750 Auto Day/Night</span>
+              <span>HC-05 BT (~8m Range)</span>
+              <span>Dual ESP32 ESP-NOW V2</span>
+            </div>
+            <div class="sc-xp__btns">
+              <button type="button" class="btn-bmw" id="btn-creta-video">PLAY FLAP DEMO</button>
+              <button type="button" class="btn-outline-dark" id="btn-creta-modal">ALL 27 MEDIA &#8599;</button>
+            </div>
+          </div>
+
+          <div class="rv rv-support">
+            <div class="sc-xp__frame" id="creta-stage-wrap">
+              <div class="sc-xp__stage" id="creta-stage">
+                <img src="assets/media/creta-lights/creta-front-lit.webp" alt="Hyundai Creta front test with installed auxiliary lights illuminated" />
+              </div>
+              <span class="frame-chip" id="creta-chip">27 MEDIA &middot; 4 CLIPS</span>
+              <button type="button" class="play-circle" id="creta-play-circle" aria-label="Play Creta demo clip">&#9654;</button>
+            </div>
+            <p class="dark-caption" id="creta-caption">Hyundai Creta front test with installed auxiliary lights illuminated</p>
+            <div class="dark-thumbs" id="creta-thumbs"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-xp__strip rv rv-support">
+        <div><span>01 &middot; BRACKETS</span><strong>Welded Creta Frame</strong><p>Concealed steel brackets welded behind the bumper beam keeping projector bars hidden until deployed.</p></div>
+        <div><span>02 &middot; FLAPS &amp; IMU</span><strong>Auto-Leveling</strong><p>Aluminum shutters with MG-995 servos, MPU6050 pitch compensation, BH1750 triggers, and OEM trim switch.</p></div>
+        <div><span>03 &middot; KOTLIN APP</span><strong>Bluetooth Cockpit</strong><p>Open/Close sliders, independent White/Amber relays, Weepy wink, Welcome sweep, and timed alternating Trick modes.</p></div>
+        <div><span>04 &middot; V2 PANEL</span><strong>Dual ESP-NOW</strong><p>Cabin NodeMCU handheld (128x64 OLED menu, 5-way D-pad, rotary dial) paired wirelessly so zero firewall wires run.</p></div>
+      </div>
+    </section>
+
+    <!-- 04 · EDIS PATENT (WARM PAPER INVERTED DIAGONAL SLAB) -->
+    <section class="sc sc-if" id="edis" data-sc="04" data-chapter="04" data-name="EDIS PATENT" data-tone="light">
+      <div class="grain grain--paper" aria-hidden="true"></div>
+      <svg class="sc-if__edge sc-if__edge--t" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="0" y1="10" x2="100" y2="0" vector-effect="non-scaling-stroke" pathLength="100" />
+      </svg>
+      <div class="sc-if__dots" aria-hidden="true"></div>
+
+      <div class="wrap">
+        <div class="sc-if__grid">
+          <div class="rv rv-lead">
+            <p class="kicker kicker--red">
+              <span class="dot dot--red"></span>
+              <span>INDIAN PATENT APP NO. 202521134646 &middot; OBD-II</span>
+            </p>
+            <h2 class="sc-if__title">EDIS</h2>
+            <p class="sc-if__tag">MEASURE. COACH. <span>SAVE.</span></p>
+            <h3 class="sc-if__head">Eco Drive Intelligence System: live fuel-cost feedback pulled straight from the engine.</h3>
+            <p class="sc-if__body">
+              Covered under Patent Application No. 202521134646 ("A Real-Time Vehicle Telematics System, Apparatus and Method for Event-Based Fuel Cost and Emission Analytics"). It reads live OBD-II frames to show how driving habits affect fuel burn across an Android app, the standalone EDIS MK1 dashboard unit, and an MK2 upgrade in progress.
+            </p>
+
+            <div class="if-tabs" id="edis-tabs" role="tablist" aria-label="EDIS stages">
+              <button type="button" class="btn-if is-active" data-edis-tab="patent">PATENT &amp; APP</button>
+              <button type="button" class="btn-if" data-edis-tab="mk1">MK1 UNIT</button>
+              <button type="button" class="btn-if" data-edis-tab="mk2">MK2 UPGRADE</button>
+            </div>
+            <div class="if-tab-panel" id="edis-tab-panel"></div>
+
+            <div class="sc-if__btns">
+              <button type="button" class="btn--ink" id="btn-edis-modal">VIEW ALL 30 PHOTOS &#8599;</button>
+              <button type="button" class="btn--line" id="btn-edis-cv">OPEN RESUME</button>
+            </div>
+          </div>
+
+          <div class="rv rv-support">
+            <div class="sc-if__poster" id="edis-stage-wrap">
+              <div class="sc-if__stage" id="edis-stage">
+                <img src="assets/media/edis/aavishkar-poster.webp" alt="EDIS prototype presentation team and poster at Aavishkar 2026-27" />
+              </div>
+              <button type="button" class="sc-if__play" id="edis-next-btn">NEXT FRAME &middot; <span id="edis-cnt">1 / 30</span></button>
+            </div>
+            <p class="if-caption" id="edis-caption">EDIS prototype presentation team and poster at Aavishkar 2026-27</p>
+
+            <div class="if-thumbs" id="edis-thumbs"></div>
+
+            <div class="sc-if__stack">
+              <span>OBD-II &amp; ELM327</span>
+              <span>MCP2515 CAN</span>
+              <span>ESP32</span>
+              <span>ILI9488 4&quot; 480x320</span>
+              <span>ANDROID APP + FIREBASE</span>
+              <span>CATIA V5 + 3D PRINT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-if__tiers">
+        <div class="tier" style="--n:0">
+          <span class="tw tw--1">obd</span>
+          <span class="tier__lbl">LIVE TELEMETRY</span>
+          <p>Reads RPM, speed, MAF airflow, and throttle load straight off the car port for instant fuel-burn math.</p>
+          <div class="tier__bar"><i style="--w:0.34"></i></div>
+          <span class="tier__ms">STEP 01 &middot; ENGINE DATA</span>
+        </div>
+        <div class="tier" style="--n:1">
+          <span class="tw tw--2">APP</span>
+          <span class="tier__lbl">ANDROID APP + FIREBASE</span>
+          <p>Instant rupee-per-minute burn rates, trip history, GPS wastage hotspots, Eco-Score, and Carbon Wallet.</p>
+          <div class="tier__bar"><i style="--w:0.58"></i></div>
+          <span class="tier__ms">STEP 02 &middot; MOBILE</span>
+        </div>
+        <div class="tier" style="--n:2">
+          <span class="tw tw--3">MK1</span>
+          <span class="tier__lbl">STANDALONE CABIN UNIT</span>
+          <p>ESP32, MCP2515 CAN, and 4-inch SPI display inside a 3D-printed enclosure with no phone required.</p>
+          <div class="tier__bar"><i style="--w:0.80"></i></div>
+          <span class="tier__ms">STEP 03 &middot; IN-CABIN</span>
+        </div>
+        <div class="tier" style="--n:3">
+          <span class="tw tw--4">MK2!</span>
+          <span class="tier__lbl">TOUCH &amp; GPS (NEXT)</span>
+          <p>Upgrading to capacitive touch, GPS route elevation fusion, and faster multi-PID CAN decoding.</p>
+          <div class="tier__bar tier__bar--red"><i style="--w:1"></i></div>
+          <span class="tier__ms">PATENT 202521134646</span>
+        </div>
+      </div>
+
+      <svg class="sc-if__edge sc-if__edge--b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="0" y1="10" x2="100" y2="0" vector-effect="non-scaling-stroke" pathLength="100" />
+      </svg>
+    </section>
+
+    <!-- 05 · VOLTIWATT (PCCOE 3D CAMPUS ENERGY SYSTEM) -->
+    <section class="sc sc-rt" id="voltiwatt" data-sc="05" data-chapter="05" data-name="VOLTIWATT" data-tone="dark">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="sc-rt__glow" aria-hidden="true"></div>
+
+      <div class="wrap">
+        <div class="sc-rt__grid">
+          <div class="rv rv-lead">
+            <p class="kicker kicker--blue">
+              <span class="dot dot--blue"></span>
+              <span>PROPOSED FOR PCCOE &middot; ESP32 &middot; PZEM-004T</span>
+            </p>
+            <h2 class="sc-rt__title"><span>PCCOE</span><br />VOLTIWATT</h2>
+            <p class="scene-quote">Classroom lights and fans tied to our actual timetable.</p>
+            <h3 class="sc-rt__head">A 3D model of our college building wired to real classroom switches.</h3>
+            <p class="sc-rt__body">
+              Designed for PCCOE to eliminate wasted classroom power after lectures. Starting with Classroom 9206CR (9 fans + 12 lights), an ESP32 reads real Voltage, Current, Active Watts, Power Factor, Frequency, and kWh off a PZEM-004T AC node and 50A CT coil, switching loads via GPIO 25/26 relays against a Mon-Sat timetable matrix while preserving wall rocker overrides and a 6:00 PM campus shutoff.
+            </p>
+            <div class="sc-case__specs">
+              <span>PZEM-004T (V/A/W/PF/kWh)</span>
+              <span>50A Clip-On CT Coil</span>
+              <span>GPIO 25/26 Relays</span>
+              <span>Wall Switch Override</span>
+              <span>Drone &amp; Walk 3D UI</span>
+              <span>6 PM Master Cut</span>
+            </div>
+            <div class="sc-xp__btns">
+              <button type="button" class="btn-bmw" id="btn-voltiwatt-modal">VIEW ALL 6 VIEWS &#8599;</button>
+            </div>
+          </div>
+
+          <div class="sc-rt__stage rv rv-support">
+            <figure class="glow-frame glow-frame--blue" id="volt-frame-top">
+              <img src="assets/media/voltiwatt/voltiwatt-schedule-matrix.webp" alt="Classroom 9206CR 3D interior with Weekly Schedule Matrix and live PZEM-004T controls" />
+              <figcaption id="volt-top-cap">INSIDE 3D CLASSROOM 9206CR WITH WEEKLY SCHEDULE MATRIX</figcaption>
+            </figure>
+
+            <div class="dark-thumbs" id="volt-thumbs"></div>
+
+            <figure class="glow-frame glow-frame--red" id="volt-frame-bot">
+              <img src="assets/media/voltiwatt/voltiwatt-esp32-pzem-rig.webp" alt="Breadboard test rig with ESP32, PZEM-004T meter, 50A CT coil, and dual relays" />
+              <figcaption>HARDWARE NODE &middot; ESP32 + PZEM-004T + 50A CT</figcaption>
+            </figure>
+
+            <div class="sc-rt__nums">
+              <div><span class="mono">CLASSROOM 9206CR LOADS</span><strong><b class="count-num" data-target="9">9</b> FANS &middot; <b class="count-num" data-target="12">12</b> LIGHTS</strong><small>Metered through PZEM-004T AC node</small></div>
+              <div><span class="mono">DAILY SHUTOFF OVERRIDE</span><strong>6:00 PM</strong><small>Automatic schedule cut after lectures</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc-xp__strip sc-rt__strip rv rv-support">
+        <div><span>01 &middot; SENSE</span><strong>Live AC Telemetry</strong><p>Reads real-time RMS Voltage, Current, Active Power (W), Power Factor, and kWh through a 50A CT sensor.</p></div>
+        <div><span>02 &middot; CONTROL</span><strong>Relays + Override</strong><p>Switches fan and lighting banks on GPIO 25/26 while keeping physical wall rocker switches usable anytime.</p></div>
+        <div><span>03 &middot; 3D TWIN</span><strong>Walkable Campus</strong><p>Switch between Drone Tour and Walk on Foot to inspect Second Floor Wing-B right inside Room 9206CR.</p></div>
+        <div class="is-red"><span>04 &middot; TIMETABLE</span><strong>6 PM Auto Shutoff</strong><p>Mon-Sat schedule matrix switches idle rooms off between periods and triggers the 6:00 PM master cutoff.</p></div>
+      </div>
+    </section>
+
+    <!-- 06 · CARBON FIBRE PLATE MANUFACTURING -->
+    <section class="sc sc-case sc-case--carbon" id="carbon-fibre" data-sc="06" data-chapter="06" data-name="CARBON FIBRE" data-tone="dark" data-project="carbon-fibre">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="sc-case__grid">
+          <div class="rv rv-lead">
+            <p class="kicker"><span class="dot"></span><span>06 &middot; COMPOSITES &middot; 2025</span></p>
+            <h2 class="sc-case__title"><span class="t-cond-bold">CARBON</span> <span class="t-wide-thin">PLATES</span></h2>
+            <p class="scene-quote">Pulled under vacuum until every pocket cleared out.</p>
+            <h3 class="sc-case__head">Vacuum-bagged 3K twill composite sheets fabricated in the workshop.</h3>
+            <p class="sc-case__body" data-proj-summary></p>
+            <ul class="sc-case__points" data-proj-points></ul>
+            <div class="sc-case__specs" data-proj-tech></div>
+            <div class="sc-xp__btns">
+              <button type="button" class="btn-outline-dark" data-open-modal="carbon-fibre">ALL 6 PHOTOS &#8599;</button>
+            </div>
+          </div>
+          <div class="rv rv-support">
+            <div class="sc-xp__frame">
+              <div class="sc-xp__stage" data-stage></div>
+              <span class="frame-chip" data-chip>1 / 6</span>
+            </div>
+            <p class="dark-caption" data-cap></p>
+            <div class="dark-thumbs" data-thumbs></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · SKODA SUPERB SEATS TO STUDY CHAIRS -->
+    <section class="sc sc-case sc-case--skoda sc-case--flip" id="skoda-chairs" data-sc="07" data-chapter="06" data-name="SKODA CHAIRS" data-tone="dark" data-project="skoda-chairs">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="sc-case__grid">
+          <div class="rv rv-lead">
+            <p class="kicker"><span class="dot dot--gold"></span><span>07 &middot; MECHANICAL RETROFIT &middot; 2025</span></p>
+            <h2 class="sc-case__title"><span class="t-wide-bold">SKODA</span><br /><span class="t-serif-big">Study Chairs</span></h2>
+            <p class="scene-quote">Salvaged car leather on wheeled square-tube bases.</p>
+            <h3 class="sc-case__head">Donor seats, welded steel subframes, and heavy-duty roller wheels.</h3>
+            <p class="sc-case__body" data-proj-summary></p>
+            <ul class="sc-case__points" data-proj-points></ul>
+            <div class="sc-case__specs" data-proj-tech></div>
+            <div class="sc-xp__btns">
+              <button type="button" class="btn-outline-dark" data-open-modal="skoda-chairs">ALL 7 PHOTOS &#8599;</button>
+            </div>
+          </div>
+          <div class="rv rv-support">
+            <div class="sc-xp__frame">
+              <div class="sc-xp__stage" data-stage></div>
+              <span class="frame-chip" data-chip>1 / 7</span>
+            </div>
+            <p class="dark-caption" data-cap></p>
+            <div class="dark-thumbs" data-thumbs></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · ADAPTIVE H4 GLARE REDUCTION (INVERTED PAPER DIAGONAL OPTICS SECTION) -->
+    <section class="sc sc-if sc-case sc-case--light" id="h4-glare" data-sc="08" data-chapter="06" data-name="H4 GLARE CUT" data-tone="light" data-project="h4-glare">
+      <div class="grain grain--paper" aria-hidden="true"></div>
+      <svg class="sc-if__edge sc-if__edge--t sc-if__edge--blue" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="0" y1="10" x2="100" y2="0" vector-effect="non-scaling-stroke" pathLength="100" />
+      </svg>
+      <div class="wrap">
+        <div class="sc-case__grid">
+          <div class="rv rv-lead">
+            <p class="kicker kicker--red"><span class="dot dot--red"></span><span>08 &middot; AUTO OPTICS PROTOTYPE &middot; 2025</span></p>
+            <h2 class="sc-case__title sc-case__title--ink"><span class="t-wide-bold">H4</span> <span class="t-cond-bold">GLARE</span></h2>
+            <p class="scene-quote scene-quote--ink">Calibrates the road glow in five seconds before dipping high beams.</p>
+            <h3 class="sc-if__head">Automatic high/low beam relay controller for everyday H4 bulbs.</h3>
+            <p class="sc-if__body" data-proj-summary></p>
+            <ul class="sc-case__points sc-case__points--ink" data-proj-points></ul>
+            <div class="sc-if__stack" data-proj-tech style="margin-bottom:18px;"></div>
+            <div class="sc-if__btns">
+              <button type="button" class="btn--ink" data-open-modal="h4-glare">ALL 5 PHOTOS &#8599;</button>
+            </div>
+          </div>
+          <div class="rv rv-support">
+            <div class="sc-if__poster">
+              <div class="sc-if__stage" data-stage></div>
+              <span class="sc-if__play" data-chip>1 / 5</span>
+            </div>
+            <p class="if-caption" data-cap></p>
+            <div class="if-thumbs" data-thumbs></div>
+          </div>
+        </div>
+      </div>
+      <svg class="sc-if__edge sc-if__edge--b sc-if__edge--blue" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="0" y1="10" x2="100" y2="0" vector-effect="non-scaling-stroke" pathLength="100" />
+      </svg>
+    </section>
+
+    <!-- 09 · ESP32 WIRELESS BUOYANCY SUBMARINE -->
+    <section class="sc sc-case sc-case--ocean" id="submarine" data-sc="09" data-chapter="06" data-name="SUBMARINE" data-tone="dark" data-project="submarine">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="sc-case__halo sc-case__halo--ocean" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="sc-case__grid">
+          <div class="rv rv-lead">
+            <p class="kicker kicker--blue"><span class="dot dot--blue"></span><span>09 &middot; ROBOTICS &middot; 2026</span></p>
+            <h2 class="sc-case__title"><span class="t-wide-thin">BUOYANCY</span><br /><span class="t-cond-bold">SUBMARINE</span></h2>
+            <p class="scene-quote">Twin 2,000 mL bottles, 2&times;6 (12 &times; 10 mL = 120 mL) syringe ballast, and 450 g trim.</p>
+            <h3 class="sc-case__head">Neutral buoyancy trimmed with 12 motorized 10 mL syringes (120 mL) and 450 g dead weight.</h3>
+            <p class="sc-case__body" data-proj-summary></p>
+            <ul class="sc-case__points" data-proj-points></ul>
+            <div class="sc-case__specs" data-proj-tech></div>
+            <div class="sc-xp__btns">
+              <button type="button" class="btn-bmw" data-open-modal="submarine">ALL 7 PHOTOS &#8599;</button>
+            </div>
+          </div>
+          <div class="rv rv-support">
+            <div class="sc-xp__frame">
+              <div class="sc-xp__stage" data-stage></div>
+              <span class="frame-chip" data-chip>1 / 7</span>
+            </div>
+            <p class="dark-caption" data-cap></p>
+            <div class="dark-thumbs" data-thumbs></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · ESP32 WIRELESS JCB & AWD DRIVE -->
+    <section class="sc sc-case sc-case--jcb sc-case--flip" id="jcb-awd" data-sc="10" data-chapter="06" data-name="WIRELESS JCB" data-tone="dark" data-project="jcb-awd">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="sc-case__grid">
+          <div class="rv rv-lead">
+            <p class="kicker"><span class="dot dot--gold"></span><span>10 &middot; HYDRAULICS &amp; 3D PRINT &middot; 2026</span></p>
+            <h2 class="sc-case__title"><span class="t-wide-bold">AWD</span> <span class="t-cond-bold">JCB RIG</span></h2>
+            <p class="scene-quote">Geared 12V syringe hydraulics lifting a printed boom.</p>
+            <h3 class="sc-case__head">All-wheel-drive robotic excavator driven over WebSocket.</h3>
+            <p class="sc-case__body" data-proj-summary></p>
+            <ul class="sc-case__points" data-proj-points></ul>
+            <div class="sc-case__specs" data-proj-tech></div>
+            <div class="sc-xp__btns">
+              <button type="button" class="btn-outline-dark" data-open-modal="jcb-awd">ALL 4 PHOTOS &#8599;</button>
+            </div>
+          </div>
+          <div class="rv rv-support">
+            <div class="sc-xp__frame">
+              <div class="sc-xp__stage" data-stage></div>
+              <span class="frame-chip" data-chip>1 / 4</span>
+            </div>
+            <p class="dark-caption" data-cap></p>
+            <div class="dark-thumbs" data-thumbs></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · SOFTWARE BUILDS: EXPENSE MANAGER (WIP) & CARCULATOR -->
+    <section class="sc sc-soft" id="software" data-sc="11" data-chapter="06" data-name="APPS & CLI" data-tone="dark">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="kicker rv rv-deco"><span class="dot"></span><span>11 &middot; SOFTWARE &amp; UTILITIES</span></p>
+        <h2 class="sc-works__title rv rv-lead">KOTLIN LEDGER &amp; CLI MATH</h2>
+        <p class="sc-works__sub rv rv-support">Two smaller software utilities: one Android SMS finance app still in active debugging, and a command-line engineering calculator for vehicle kinematics.</p>
+
+        <div class="soft-grid">
+          <!-- Expense Manager WIP -->
+          <article class="soft-card rv rv-lead" id="expense-manager">
+            <div class="soft-card__media" id="exp-stage-trigger">
+              <img src="assets/media/expense-manager/expense-manager-ui.webp" alt="Expense Manager Kotlin UI parsing bank SMS alerts" />
+              <span class="frame-chip">WORK IN PROGRESS</span>
+            </div>
+            <div class="soft-card__body">
+              <p class="ed-info__cat">ANDROID APP &middot; KOTLIN &middot; ROOM DB</p>
+              <h3>Expense Manager App</h3>
+              <p>Parses bank alert SMS messages into an offline Room DB ledger with Credit/Debit filters, date-range summaries, and one-tap Excel export. Tested against <b class="count-num" data-target="3771">3,771</b> HDFCBK messages, though regex edge cases and duplicate entry bugs remain under active fixing.</p>
+              <div class="sc-case__specs">
+                <span>Kotlin + Room DB</span>
+                <span>Credit / Debit Filters</span>
+                <span>Excel (.xlsx) Export</span>
+                <span>3,771 SMS Tested</span>
+              </div>
+              <button type="button" class="btn-outline-dark" data-open-modal="expense-manager">READ APP NOTES &#8599;</button>
+            </div>
+          </article>
+
+          <!-- Carculator Animated CLI -->
+          <article class="soft-card soft-card--cli rv rv-support" id="carculator">
+            <div class="cli-window">
+              <div class="cli-bar"><i></i><i></i><i></i><span>carculator.py &middot; MATLAB &rarr; PYTHON</span></div>
+              <pre class="cli-body" id="calc-terminal">$ python carculator.py
+&gt; Mode: Fuel Economy &amp; Stopping Distance
+&gt; Fuel Burn  : 16.4 km/l avg
+&gt; Power Calc : 113 PS @ 6,300 RPM
+&gt; Stop @ 80  : 29.8 m dry tarmac
+[READY]</pre>
+            </div>
+            <div class="soft-card__body">
+              <p class="ed-info__cat">CLI UTILITY &middot; MATLAB &amp; PYTHON</p>
+              <h3>Carculator</h3>
+              <p>Started as a switch-case MATLAB tool checking overspeed/over-rev alerts and rewritten as a fast Python CLI calculating km/L fuel economy, gear-ratio torque delivery, wet/dry braking stopping distances with 0.6s driver lag, and dissipated energy (kJ).</p>
+              <div class="sc-case__specs">
+                <span>MATLAB Switch-Case</span>
+                <span>Python CLI Port</span>
+                <span>Braking Energy (kJ)</span>
+                <span>Final Drive Torque</span>
+              </div>
+              <button type="button" class="btn-outline-dark" data-open-modal="carculator">VIEW DETAILS &#8599;</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 · THE RAIL (MOVED DIRECTLY ABOVE CREDITS) -->
+    <section class="sc sc-rail" id="rail-section" data-sc="12" data-chapter="07" data-name="THE RAIL" data-tone="dark">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="rail-head rv rv-lead">
+          <div>
+            <p class="kicker"><span class="dot"></span><span>ALL 11 PROJECTS IN ONE STRIP</span></p>
+            <h2 class="sc-works__title">THE RAIL</h2>
+          </div>
+          <div class="rail-nav">
+            <span>SCROLL OR JUMP TO ANY BUILD</span>
+            <button type="button" class="rail-btn" id="rail-prev" aria-label="Scroll rail left">&larr;</button>
+            <button type="button" class="rail-btn" id="rail-next" aria-label="Scroll rail right">&rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rail" id="rail-track"></div>
+    </section>
+
+    <!-- 13 · CREDITS & STICKY 4:5 VIEWFINDER -->
+    <section class="sc sc-cr" id="credits" data-sc="13" data-chapter="08" data-name="CREDITS" data-tone="dark">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="sc-cr__grid">
+          <div class="rv rv-lead">
+            <h2 class="sc-cr__name">ADWAIT KOKATE</h2>
+            <p class="sc-cr__sig">One build at a time.</p>
+
+            <div class="sc-cr__roll">
+              <div class="sc-cr__crawl" id="credits-crawl">
+                <div class="cr-group">
+                  <span class="cr-kicker">EDUCATION</span>
+                  <dl>
+                    <div><dt>2025 &ndash; 2026</dt><dd>Third-Year B.Tech in Mechanical Engineering, PCCOE Pune &middot; CGPA 8.48</dd></div>
+                    <div><dt>2023 &ndash; 2024</dt><dd>HSC Science, Mauli Jr. College, Akola &middot; 87.17%</dd></div>
+                    <div><dt>2021 &ndash; 2022</dt><dd>ICSE, Podar International School &middot; 77.83%</dd></div>
+                  </dl>
+                </div>
+
+                <div class="cr-group">
+                  <span class="cr-kicker">PATENT &amp; CONVENTIONS</span>
+                  <dl>
+                    <div><dt>App 202521134646</dt><dd>EDIS: A Real-Time Vehicle Telematics System, Apparatus and Method for Event-Based Fuel Cost and Emission Analytics</dd></div>
+                    <div><dt>Aavishkar 2026-27</dt><dd>Showcased the EDIS hardware prototype (AV26/PCCoE/UG/MECH-147)</dd></div>
+                  </dl>
+                </div>
+
+                <div class="cr-group">
+                  <span class="cr-kicker">WORKSHOP BUILDS</span>
+                  <dl>
+                    <div><dt>Cars &amp; Bikes</dt><dd>RTR 310 BLE Tail Lights, Creta Lights and Kotlin App, EDIS MK1 and MK2, H4 Glare Dimmer</dd></div>
+                    <div><dt>Shop &amp; Campus</dt><dd>VOLTIWATT 3D Classroom System, Vacuum-Bagged Carbon Plates, Wheeled Skoda Study Chairs</dd></div>
+                    <div><dt>Robotics &amp; Apps</dt><dd>120 mL / 450 g Twin-Bottle Submarine, Wireless Hydraulic JCB, Expense Manager (WIP), Carculator</dd></div>
+                  </dl>
+                </div>
+
+                <div class="cr-group">
+                  <span class="cr-kicker">TOOLS USED</span>
+                  <dl>
+                    <div><dt>Hardware</dt><dd>ESP32, Arduino, CAN Bus (MCP2515), PZEM-004T, MPU6050, BH1750, ESP-NOW, WS2812B LEDs</dd></div>
+                    <div><dt>CAD &amp; Code</dt><dd>CATIA V5, AutoCAD, 3D Printing, Steel Welding, Android, Kotlin, Python</dd></div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+
+            <div class="cr-controls">
+              <button type="button" class="btn-sq" id="btn-pause-roll">PAUSE ROLL</button>
+              <button type="button" class="btn-sq" id="btn-replay-roll">PLAY IT AGAIN</button>
+            </div>
+          </div>
+
+          <aside class="sc-cr__card rv rv-support">
+            <div class="pt" id="viewfinder">
+              <i class="pt__c pt__c--tl"></i>
+              <i class="pt__c pt__c--tr"></i>
+              <i class="pt__c pt__c--bl"></i>
+              <i class="pt__c pt__c--br"></i>
+              <img id="vf-img" src="assets/profile/adwait-aavishkar.webp" alt="Adwait Kokate presenting EDIS" />
+              <span class="pt__chip"><i class="dot dot--blue"></i> <span id="vf-label">01 &middot; AAVISHKAR</span></span>
+              <button type="button" class="pt__replay" id="btn-vf-cycle" aria-label="Next workshop frame">&#8635;</button>
+              <div class="pt__lower">
+                <strong>ADWAIT KOKATE</strong>
+                <span>MECHANICAL ENGINEER &middot; PUNE</span>
+              </div>
+            </div>
+
+            <div class="cr-contact">
+              <span class="cr-kicker">SAY HELLO</span>
+              <div class="cr-email">
+                <a href="mailto:adwait.kokate24@pccoepune.org">adwait.kokate24@pccoepune.org</a>
+                <button type="button" class="btn-sq" id="btn-copy-email">COPY</button>
+              </div>
+              <div class="cr-links">
+                <a href="https://github.com/Adwaitkokate" target="_blank" rel="noopener" class="btn-sq">GITHUB &#8599;</a>
+                <button type="button" class="btn-sq btn-sq--blue" id="btn-print-cv">RESUME PDF &#8599;</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen INDEX Overlay Menu -->
+  <dialog class="menu" id="menu-dialog" aria-labelledby="menu-kicker">
+    <div class="menu__inner">
+      <button type="button" class="menu__close" data-close-dialog="menu-dialog">CLOSE</button>
+      <p class="kicker" id="menu-kicker">INDEX &middot; ALL 13 SCENES</p>
+      <nav class="menu__scenes">
+        <a href="#title" data-jump><span>01</span><strong>TITLE</strong></a>
+        <a href="#rtr310" data-jump><span>02</span><strong>APACHE RTR 310 BLE</strong></a>
+        <a href="#creta" data-jump><span>03</span><strong>Creta Lights</strong></a>
+        <a href="#edis" data-jump><span>04</span><strong>EDIS (PATENT 202521134646)</strong></a>
+        <a href="#voltiwatt" data-jump><span>05</span><strong>VOLTIWATT</strong></a>
+        <a href="#carbon-fibre" data-jump><span>06</span><strong>CARBON FIBRE PLATES</strong></a>
+        <a href="#skoda-chairs" data-jump><span>07</span><strong>SKODA STUDY CHAIRS</strong></a>
+        <a href="#h4-glare" data-jump><span>08</span><strong>H4 GLARE CUT</strong></a>
+        <a href="#submarine" data-jump><span>09</span><strong>BUOYANCY SUBMARINE</strong></a>
+        <a href="#jcb-awd" data-jump><span>10</span><strong>WIRELESS JCB &amp; AWD</strong></a>
+        <a href="#software" data-jump><span>11</span><strong>EXPENSE MANAGER &amp; CARCULATOR</strong></a>
+        <a href="#rail-section" data-jump><span>12</span><strong>THE RAIL</strong></a>
+        <a href="#credits" data-jump><span>13</span><strong>CREDITS &amp; RESUME</strong></a>
+      </nav>
+      <div class="menu__side">
+        <span class="cr-kicker">DOCUMENTS</span>
+        <button type="button" class="menu__textbtn" id="menu-open-cv">Original Resume PDF</button>
+        <span class="cr-kicker" style="margin-top:24px;">CONTACT</span>
+        <a href="mailto:adwait.kokate24@pccoepune.org">adwait.kokate24@pccoepune.org</a>
+        <a href="https://github.com/Adwaitkokate" target="_blank" rel="noopener">GitHub (Adwaitkokate)</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Full Multi-Media Project Modal -->
+  <dialog class="sheet-dialog" id="project-dialog" aria-labelledby="proj-modal-title">
+    <div class="sheet-dialog__shell">
+      <div class="sheet-dialog__head">
+        <span class="mono" id="proj-modal-meta">PROJECT</span>
+        <button type="button" class="btn-sq" data-close-dialog="project-dialog">CLOSE [ESC]</button>
+      </div>
+      <div id="proj-modal-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Full-Screen Image Lightbox -->
+  <dialog class="lightbox-dialog" id="lightbox-dialog" aria-labelledby="lightbox-caption">
+    <div class="lightbox-shell">
+      <div class="lightbox-bar">
+        <span class="mono" id="lightbox-counter">1 / 1</span>
+        <button type="button" class="btn-sq" data-close-dialog="lightbox-dialog">CLOSE [ESC]</button>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-arrow lightbox-arrow--prev" id="lightbox-prev" aria-label="Previous image">&#8249;</button>
+        <img id="lightbox-img" src="" alt="" />
+        <button type="button" class="lightbox-arrow lightbox-arrow--next" id="lightbox-next" aria-label="Next image">&#8250;</button>
+      </div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <!-- Unmodified Original Resume PDF Dialog -->
+  <dialog class="sheet-dialog sheet-dialog--cv" id="cv-dialog" aria-labelledby="cv-dialog-title">
+    <div class="cv-container">
+      <div class="cv-bar">
+        <span class="mono" id="cv-dialog-title">ADWAIT KOKATE | RESUME (ORIGINAL PDF)</span>
+        <div class="cv-bar__btns">
+          <a href="assets/Adwait_Kokate_Resume.pdf" target="_blank" rel="noopener" class="btn-sq">OPEN IN NEW TAB</a>
+          <a href="assets/Adwait_Kokate_Resume.pdf" download="Adwait_Kokate_Resume.pdf" class="btn-sq btn-sq--blue">DOWNLOAD PDF</a>
+          <button type="button" class="btn-sq" data-close-dialog="cv-dialog">CLOSE</button>
+        </div>
+      </div>
+      <iframe class="pdf-frame" src="assets/Adwait_Kokate_Resume.pdf" title="Adwait Kokate Resume PDF"></iframe>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
